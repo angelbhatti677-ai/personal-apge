@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="claude:search" content="A mobile-friendly personal homepage built with CSS Flexbox, with a header, about section, projects, and contact links that stack on phones.">
+    <title>Personal Page</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f8;
+            color: #1f2933;
+            line-height: 1.5;
+        }
+
+        /* Header: name on the left, links on the right; stacks on phones */
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: #102a43;
+            color: #ffffff;
+        }
+
+        header nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        header a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        header a:hover { text-decoration: underline; }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            padding: 48px 20px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #3b82f6;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .hero h1 { margin: 0; font-size: 2rem; }
+        .hero p  { margin: 0; color: #52606d; max-width: 480px; }
+
+        /* Cards: row on wide screens, one column on phones */
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 0 16px 40px;
+        }
+
+        .card {
+            flex: 1 1 260px;
+            max-width: 420px;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            margin: 0 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .card p { margin: 0; color: #52606d; }
+
+        /* Footer */
+        footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 20px;
+            background: #102a43;
+            color: #bcccdc;
+            font-size: 0.9rem;
+        }
+
+        /* Phones */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            header nav {
+                justify-content: center;
+            }
+
+            .hero { padding: 32px 16px; }
+
+            .hero h1 { font-size: 1.6rem; }
+
+            .card { flex-basis: 100%; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <strong>Your Name</strong>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="avatar">YN</div>
+        <h1>Hi, I'm Your Name</h1>
+        <p>A short line about what you do and what you care about.</p>
+    </section>
+
+    <main>
+        <article class="card" id="about">
+            <h2>About</h2>
+            <p>Write a few sentences about yourself, your interests, and what you are working on.</p>
+        </article>
+
+        <article class="card" id="projects">
+            <h2>Projects</h2>
+            <p>Add a short description of a project you have built, with a link to it.</p>
+        </article>
+
+        <article class="card" id="contact">
+            <h2>Contact</h2>
+            <p>Email: you@example.com</p>
+        </article>
+    </main>
+
+    <footer>
+        <span>&copy; 2026 Your Name</span>
+    </footer>
+
+</body>
+</html>
